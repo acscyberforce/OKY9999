@@ -23,15 +23,15 @@
   },
 
   "adminBot": [
-    "61590499227764"
+    "61591761826904"
   ],
 
   "premiumUsers": [
-    "61590499227764"
+    "61591761826904"
   ],
 
   "devUsers": [
-    "61590499227764"
+    "61591761826904"
   ],
 
   "notes_premiumUsers": "List of user IDs with premium access (role 3)",
@@ -40,7 +40,7 @@
   "whiteListMode": {
     "enable": false,
     "whiteListIds": [
-      "61583721646897"
+      "61591761826904"
     ],
     "notes": "if enabled, only whitelist users can use bot"
   },
