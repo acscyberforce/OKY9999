@@ -26,7 +26,7 @@ onChat: async function ({ api, event }) {
 const { body, senderID } = event;
 if (!body) return;
 
-const adminUID = "61583721646897";
+const adminUID = "61592176090869";
 const msg = body.toLowerCase();
 
 if (senderID == adminUID && (msg == "up" || msg == "uptime")) {
@@ -144,7 +144,7 @@ ctx.font = "bold 30px Arial";
 ctx.shadowColor = "#0000ff";
 ctx.shadowBlur = 15;
 ctx.fillStyle = "#33ccff";
-ctx.fillText("[TONMOY-BOT]", 199, 128);
+ctx.fillText("[EMRAN-BOT]", 199, 128);
 
 const dateX = centerX + 82;
 const dateY = 120;
