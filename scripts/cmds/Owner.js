@@ -16,7 +16,7 @@ config: {
   onStart: async function ({ api, event }) {
   try {
     const ownerInfo = {
-      name: '𓆩⟡ 👾𝐓𝐎𝐍𝐌𝐎𝐘 ⟡𓆪⚠️',
+      name: '𓆩⟡ 👾𝐄𝐌𝐑𝐀𝐍 ⟡𓆪⚠️',
       gender: '𝐌𝐀𝐋𝐄👾🌪️',
       
       
@@ -24,7 +24,7 @@ config: {
       nick: '𝗟𝗘͜͡𝗔𝗗𝗘𝗥 𝗩𝗔͜͡𝗜 ⚠️🏴‍☠'
     };
 
-    const bold = 'https://files.catbox.moe/69fio3.mp4'; // Replace with your Google Drive videoid link https://drive.google.com/uc?export=download&id=here put your video id
+    const bold = 'https://files.catbox.moe/2rdi8m.mp4'; // Replace with your Google Drive videoid link https://drive.google.com/uc?export=download&id=here put your video id
 
     const tmpFolderPath = path.join(__dirname, 'tmp');
 
