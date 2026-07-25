@@ -1,46 +1,35 @@
 const axios = require("axios");
 const fs = require("fs");
 const path = require("path");
+const os = require("os");
 
 module.exports = {
   config: {
     name: "info",
+    version: "1.0",
     author: "TONMOY",
     role: 0,
-    shortDescription: "Hacker Owner Info",
-    longDescription: "Pro hacker style owner info with video",
-    category: "admin",
+    shortDescription: "System information",
+    longDescription: "Shows bot system information with video",
+    category: "system",
     guide: "{pn}"
   },
 
   onStart: async function ({ api, event }) {
     try {
-
-      // 👑 OWNER INFO
-      const ownerInfo = {
-        name: "TIGER MATE TONMOY",
-        gender: "MALE",
-        nick: "LEADER VAI ⚡",
-        power: "ROOT ACCESS",
-        status: "ONLINE 🟢"
-      };
-
-      // 🎥 VIDEO LINK
-      const videoURL = "https://files.catbox.moe/w4x1lt.mp4";
+      const videoURL = "https://files.catbox.moe/jet2ug.mp4";
 
       const tmpFolder = path.join(__dirname, "tmp");
       if (!fs.existsSync(tmpFolder)) {
         fs.mkdirSync(tmpFolder, { recursive: true });
       }
 
-      const videoPath = path.join(tmpFolder, "owner.mp4");
+      const videoPath = path.join(tmpFolder, "info.mp4");
 
-      // ⬇️ DOWNLOAD VIDEO
       const response = await axios({
         url: videoURL,
         method: "GET",
-        responseType: "stream",
-        maxRedirects: 5
+        responseType: "stream"
       });
 
       const writer = fs.createWriteStream(videoPath);
@@ -51,38 +40,33 @@ module.exports = {
         writer.on("error", reject);
       });
 
-      // 💀 HACKER STYLE TEXT
+      const uptime = process.uptime();
+      const hours = Math.floor(uptime / 3600);
+      const minutes = Math.floor((uptime % 3600) / 60);
+      const seconds = Math.floor(uptime % 60);
+
       const msg = `
-╔════════════════════╗
-   ☠ SYSTEM ACCESS ☠
-╚════════════════════╝
+📋 BOT INFORMATION
 
-> INITIALIZING...
-> CONNECTING TO SERVER...
-> ACCESS GRANTED ✅
+🤖 Bot Name : SIZUKA BABY
+👑 Owner    : CZB EMRAN 
+⚙ Version  : 1.0.0
+🟢 Status   : Online
 
-╭━━━[ USER PROFILE ]━━━╮
-👤 NAME   : ${ownerInfo.name}
-⚧ GENDER : ${ownerInfo.gender}
-🏷 NICK   : ${ownerInfo.nick}
-╰━━━━━━━━━━━━━━━━━━━━╯
+💻 SYSTEM INFORMATION
 
-╭━━━[ SYSTEM DATA ]━━━╮
-⚡ POWER  : ${ownerInfo.power}
-📡 STATUS : ${ownerInfo.status}
-🧠 MODE   : HACKER PRO
-╰━━━━━━━━━━━━━━━━━━━━╯
+🖥 Platform : ${os.platform()}
+🏗 Arch     : ${os.arch()}
+📦 Node.js  : ${process.version}
+🧠 RAM      : ${(os.totalmem() / 1024 / 1024 / 1024).toFixed(2)} GB
+⚡ CPU       : ${os.cpus()[0].model}
 
-> SCANNING NETWORK ████████ 100%
-> BYPASSING FIREWALL 🔓
-> ROOT ACCESS GRANTED 👑
+⏱ Uptime    : ${hours}h ${minutes}m ${seconds}s
 
-☣ WARNING: UNAUTHORIZED ACCESS DENIED
-🚀 BOT CONTROLLED BY TONMOY
+✅ Thanks for using the bot.
 `;
 
-      // 📤 SEND MESSAGE WITH VIDEO
-      await api.sendMessage(
+      api.sendMessage(
         {
           body: msg,
           attachment: fs.createReadStream(videoPath)
@@ -92,14 +76,16 @@ module.exports = {
           if (fs.existsSync(videoPath)) {
             fs.unlinkSync(videoPath);
           }
-        }
+        },
+        event.messageID
       );
 
     } catch (err) {
       console.error(err);
-      return api.sendMessage(
-        "❌ SYSTEM ERROR! VIDEO LOAD FAILED.",
-        event.threadID
+      api.sendMessage(
+        "❌ Failed to load system information.",
+        event.threadID,
+        event.messageID
       );
     }
   }
